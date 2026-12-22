@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>net-uptime-monitor — Synthetic SLA &amp; Prometheus Exporter Playground | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // Category 3 — Networking &amp; Protocols</div>
+      <h1>net-uptime-monitor</h1>
+      <p class="subtitle">Multi-protocol HTTP, TCP, and TLS X.509 expiry prober with flap-debounced hysteresis (<code>UP</code> / <code>DEGRADED</code> / <code>DOWN</code>), rolling SLA calculation, incident lifecycle tracking, and Prometheus exposition in Go 1.27 WebAssembly.</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting Go 1.27 WASM...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title">
+        <span>Monitored Fleet &amp; Fault Controls</span>
+        <span>Fail=3 / Recover=2</span>
+      </div>
+
+      <div class="preset-bar">
+        <button type="button" data-action="sweep1">Run 1 Sweep (+15s)</button>
+        <button type="button" data-action="sweep3">Run 3 Sweeps (+45s)</button>
+        <button type="button" data-action="cert-exp">Simulate 5-Day TLS Expiry</button>
+        <button type="button" data-action="reset">Reset Fleet</button>
+      </div>
+
+      <div class="inline-fields">
+        <div class="field-group">
+          <label for="certDays">Simulated X.509 Cert Days Remaining (Min=14)</label>
+          <input id="certDays" type="number" min="1" max="365" value="42" />
+        </div>
+        <div class="field-group">
+          <label for="viewSelect">Telemetry Output Panel</label>
+          <select id="viewSelect">
+            <option value="trace" selected>Probe &amp; Webhook Alert Log</option>
+            <option value="prom">Prometheus /metrics Exposition</option>
+          </select>
+        </div>
+      </div>
+
+      <table class="status-table">
+        <thead>
+          <tr>
+            <th>Target</th>
+            <th>Kind</th>
+            <th>State</th>
+            <th>SLA %</th>
+            <th>p95 (ms)</th>
+            <th>Fault</th>
+          </tr>
+        </thead>
+        <tbody id="targetsBody"></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span>Incident &amp; Prometheus Telemetry</span>
+        <span id="incBadge">Incidents: 0</span>
+      </div>
+
+      <div id="terminalOut" class="terminal-box">Waiting for Go WebAssembly runtime...</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/net-uptime-monitor">github.com/jmjlabs/net-uptime-monitor</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script src="./wasm_exec.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
